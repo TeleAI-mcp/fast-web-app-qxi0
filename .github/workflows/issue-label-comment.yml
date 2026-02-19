@@ -1,0 +1,34 @@
+name: Issue Label Comment
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for bug label
+        if: contains(github.event.issue.labels.*.name, 'bug')
+        run: |
+          echo 'Adding comment for bug label'
+          curl -X POST -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments \
+            -d '{"body": "Thank you for reporting this bug. Our team will investigate and fix it."}'
+      - name: Check for completed label
+        if: contains(github.event.issue.labels.*.name, 'completed')
+        run: |
+          echo 'Adding comment for completed label'
+          curl -X POST -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments \
+            -d '{"body": "This issue has been resolved. Thank you for your contribution!"}'
+      - name: Check for feature label
+        if: contains(github.event.issue.labels.*.name, 'feature')
+        run: |
+          echo 'Adding comment for feature label'
+          curl -X POST -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments \
+            -d '{"body": "Thank you for the feature request. We will consider including this in a future release."}'
