@@ -1,0 +1,45 @@
+name: Automated Issue Comments
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  auto-comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bug label comment
+        if: github.event.label.name == 'bug'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Thank you for reporting this bug. Our team will investigate and fix it.'
+            })
+
+      - name: Completed label comment
+        if: github.event.label.name == 'completed'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'This issue has been resolved. Thank you for your contribution!'
+            })
+
+      - name: Feature label comment
+        if: github.event.label.name == 'feature'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Thank you for the feature request. We will consider including this in a future release.'
+            })
