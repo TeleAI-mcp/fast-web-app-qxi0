@@ -1,16 +1,18 @@
-name: Automated Issue Comments
+name: Issue Label Automation
 
 on:
   issues:
     types: [labeled]
 
 jobs:
-  auto-comment:
+  comment-on-label:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
-      - name: Bug label comment
+      - name: Comment on bug label
         if: github.event.label.name == 'bug'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v7
         with:
           script: |
             github.rest.issues.createComment({
@@ -20,9 +22,9 @@ jobs:
               body: 'Thank you for reporting this bug. Our team will investigate and fix it.'
             })
 
-      - name: Completed label comment
+      - name: Comment on completed label
         if: github.event.label.name == 'completed'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v7
         with:
           script: |
             github.rest.issues.createComment({
@@ -32,9 +34,9 @@ jobs:
               body: 'This issue has been resolved. Thank you for your contribution!'
             })
 
-      - name: Feature label comment
+      - name: Comment on feature label
         if: github.event.label.name == 'feature'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v7
         with:
           script: |
             github.rest.issues.createComment({
