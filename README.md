@@ -1,1 +1,2 @@
-# fast-web-app-qxi0
+# Fast Web App Qxi0
+Automated issue comment bot repository.
